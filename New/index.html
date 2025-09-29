@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOIR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Style/first.css">
+    <script src="navbar.js" defer></script>
+</head>
+
+<body class="bg-white">
+
+    <!-- Barra de Navegación -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-black text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold font-serif-display tracking-wider">SOIR</a>
+                </div>
+
+                <!-- Menú de Navegación para Escritorio -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="hover:text-gray-300 transition-colors">Nosotros</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Misión</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Contacto</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Planes</a>
+                </nav>
+
+                <!-- Iconos y Menú Móvil -->
+                <div class="flex items-center space-x-4">
+                    <button class="hover:text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-button" class="md:hidden hover:text-gray-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="menu-overlay"
+        class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden transition-opacity duration-300 ease-in-out"></div>
+    <div id="mobile-menu"
+        class="fixed top-0 right-0 h-full w-4/5 max-w-sm bg-gray-900 text-white p-8 z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <nav class="flex flex-col space-y-6 mt-16">
+            <a href="#" class="flex items-center space-x-4 text-2xl font-light hover:text-gray-300 transition-colors">
+
+                <span>Una nueva Perspectiva</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 text-1xl font-light hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Nosotros</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 text-1xl font-light hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                </svg>
+                <span>Misión</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 text-1xl font-light hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Contacto</span>
+            </a>
+            <a href="#" class="flex items-center space-x-4 text-1xl font-light hover:text-gray-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Suscripción</span>
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Sección Hero -->
+        <div id="hero-container" class="h-screen relative">
+            <!-- Contenedor de la Imagen de Fondo -->
+            <div id="hero-background" class="fixed top-0 left-0 w-full h-full">
+                <div class="absolute inset-0 bg-black opacity-60"></div>
+                <img src="img/descarga.jpeg"
+                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3';"
+                    alt="Interior de un teatro de ópera" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Título Centrado -->
+            <div class="relative z-10 flex items-center justify-center h-full">
+                <h1
+                    class="text-white text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-serif-display text-center leading-tight px-4">
+                    Una Nueva Perspectiva
+                </h1>
+            </div>
+        </div>
+
+        <!-- Contenido de la Página -->
+        <div id="content" class="relative bg-white z-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <h2 class="text-6xl font-bold text-gray-800 mb-8 font-serif-display text-center">El universo para
+                    curiosos</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tarjeta de Evento 1 -->
+                    <div class="interactive-card bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                        <img src="img/estrellas.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/333333?text=Estrellas+1';"
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">El plasma, el estado predominante del
+                                universo</h3>
+                            <p class="text-gray-600 mb-4">El 99.9% de la materia visible en el universo está en un
+                                estado llamado plasma, que es una forma de materia ionizada
+                                compuesta por iones y electrones libres. A diferencia de los estados sólidos, líquidos o
+                                gaseosos, el plasma conduce
+                                electricidad y responde a campos electromagnéticos. Todas las estrellas, incluido el
+                                Sol, están formadas principalmente
+                                por plasma, que puede comportarse colectivamente en ondas y vibraciones. Este estado
+                                extremo de la materia es un
+                                fenómeno único del espacio, y su estudio ayuda a entender procesos cósmicos y
+                                energéticos en el universo</p>
+                            <!-- <a href="#"
+                                class="inline-block bg-black text-white px-6 py-2 rounded-full font-semibold hover:bg-gray-800 transition-colors">Ver
+                                más</a> -->
+                        </div>
+                    </div>
+                    <!-- Tarjeta de Evento 2 -->
+                    <div class=" interactive-card bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                        <img src="img/magnetar.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/333333?text=Magnetar+2';"
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Llamaradas gigantes de magnetares, las
+                                explosiones más potentes del cosmos</h3>
+                            <p class="text-gray-600 mb-4">En noviembre de 2023, se detectó una inmensa ráfaga de
+                                radiación gamma proveniente de una llamarada gigante emitida por
+                                un magnetar, un tipo especial de estrella de neutrones con campos magnéticos miles de
+                                veces más intensos que los de
+                                otras estrellas. Estas llamaradas liberan en fracciones de segundo la misma energía que
+                                el Sol durante millones de años.
+                                Son eventos extremadamente raros y poderosos, cuyo origen está ligado a la ruptura y
+                                reorganización de campos magnéticos
+                                en el magnetar. Su estudio revela comportamientos extremos de la materia densa y
+                                magnéticas ultra-intensas en el
+                                universo</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta de Evento 3 -->
+                    <div class="interactive-card bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                        <img src="img/Aurora borealis.jpeg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/333333?text=Aurora+Boreal+3';"
+                            alt="Bailarines de ballet" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Explosiones magnéticas en el espacio
+                                alrededor de la Tierra</h3>
+                            <p class="text-gray-600 mb-4">Cada día, el espacio cercano a la Tierra se llena de
+                                explosiones magnéticas causadas por la interacción del viento solar
+                                con la magnetosfera terrestre, que protege nuestro planeta. Este proceso, llamado
+                                reconexión magnética, ocurre cuando
+                                los campos magnéticos del Sol y la Tierra se entrelazan y vuelven a alinearse
+                                súbitamente, lanzando partículas cargadas
+                                a alta velocidad. Algunas llegan a la atmósfera y generan las auroras boreales y
+                                australes. Este fenómeno no solo sucede
+                                en la Tierra, sino en diversas regiones del universo donde hay campos magnéticos
+                                retorcidos, convirtiéndose en un
+                                fenómeno fundamental para comprender la dinámica espacial.</p>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <section id="reveal-section" class="relative py-32 text-white">
+                <!-- Capa oscura para mejorar la legibilidad del texto -->
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+
+                <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+                    <h2 class="text-4xl md:text-5xl font-serif-display mb-6">Agujeros Negros</h2>
+                    <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8">Conoce más sobre los objetos cósmicos más
+                        misteriosos</p>
+                    <a href="#"
+                        class="inline-block bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-lg">Suscribete
+                        al boletín de datos curiosos</a>
+                </div>
+            </section>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="prose lg:prose-xl mx-auto text-gray-700">
+
+                    <p>¿Cuánto sabemos sobre el espacio? En realidad, no tanto como nos gustaría. Cada vez que abres una
+                        aplicación de
+                        observación de estrellas, probablemente te asombras de cuántos objetos diferentes puedes
+                        encontrar allí. Pero, ¿qué
+                        pasaría si te dijéramos que todos esos planetas, estrellas y otros objetos visibles representan
+                        menos del 5% de lo que
+                        hay en el espacio?</p>
+                    <p>El espacio exterior comienza aproximadamente a 100 km sobre el nivel del mar terrestre (línea de
+                        Karman) y se divide
+                        en
+                        regiones como geoespacio (cerca de la Tierra), espacio interplanetario (dentro del sistema
+                        solar), interestelar
+                        (entre
+                        estrellas) e intergaláctico (entre galaxias).</p>
+                </div>
+            </div>
+
+            <section id="reveal-section" class="relative py-32 text-white">
+                <!-- Capa oscura para mejorar la legibilidad del texto -->
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+
+                <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+
+
+                </div>
+            </section>
+
+
+            <!-- NUEVA SECCIÓN: BENTO GRID -->
+            <section class="bg-gray-100 py-20">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">Explora el Universo</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 grid-rows-2 gap-6">
+                        <a href="#"
+                            class="bento-card md:col-span-2 bg-white p-8 rounded-lg flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-2">Nuestra Historia</h3>
+                                <p class="text-gray-600">Llevamos mas de 10 años brindando información e educacion
+                                    planetaria a instituciones y universidades.</p>
+                            </div>
+                            <span class="text-black font-semibold mt-4 inline-block">Saber más &rarr;</span>
+                        </a>
+                        <a href="#" class="bento-card bg-white p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Visitas Guiadas</h3>
+                            <p class="text-gray-600">Identifica estrellas y constelaciones desde los puntos con menos
+                                contaminación lumínica, nosotros te guiamos.</p>
+                            <span class="text-black font-semibold mt-4 inline-block">Reservar &rarr;</span>
+                        </a>
+                        <a href="#" class="bento-card bg-white p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Nuestro boletín</h3>
+                            <p class="text-gray-600">Enterate de todas las novedades y datos curiosos de nuestro
+                                universo.</p>
+                            <span class="text-black font-semibold mt-4 inline-block">Explorar &rarr;</span>
+                        </a>
+                        <a href="#"
+                            class="bento-card md:col-span-2 bg-black text-white p-8 rounded-lg flex items-center justify-center">
+                            <div class="text-center">
+                                <h3 class="text-3xl font-bold mb-2">Tienda</h3>
+                                <p>Encuentra camisas, tazas y pósters tematicos del universo.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+
+            <footer class="bg-black text-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <!-- Logo y Descripción -->
+                        <div class="mb-6 md:mb-0">
+                            <h2 class="text-3xl font-bold font-serif-display tracking-wider mb-4">Una Nueva perspectiva
+                            </h2>
+                            <p class="text-gray-400">Miranda, Venezuela</p>
+                            <p>+58 414 277 97 36</p>
+                        </div>
+                        <!-- Enlaces -->
+                        <div>
+                            <h3 class="font-semibold mb-4">El Teatro</h3>
+                            <nav class="flex flex-col space-y-2">
+                                <a href="#" class="hover:underline text-gray-300">Visitas Guiadas</a>
+                                <a href="#" class="hover:underline text-gray-300">Boletín</a>
+                                <a href="#" class="hover:underline text-gray-300">Tienda</a>
+                            </nav>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-4">Información</h3>
+                            <nav class="flex flex-col space-y-2">
+                                <a href="#" class="hover:underline text-gray-300">Contacto</a>
+                                <a href="#" class="hover:underline text-gray-300">Preguntas frecuentes</a>
+                            </nav>
+                        </div>
+                        <!-- Redes Sociales -->
+                        <div>
+                            <h3 class="font-semibold mb-4">Síguenos</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" aria-label="Facebook" class="text-gray-300 hover:text-white">
+                                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v2.385z" />
+                                    </svg>
+                                </a>
+                                <a href="#" aria-label="Instagram" class="text-gray-300 hover:text-white">
+
+                                    <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <path fill="currentColor" fill-rule="evenodd"
+                                            d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+
+                                </a>
+                                <a href="#" aria-label="Twitter" class="text-gray-300 hover:text-white">
+                                    <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd"
+                                            d="M22 5.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.343 8.343 0 0 1-2.605.981A4.13 4.13 0 0 0 15.85 4a4.068 4.068 0 0 0-4.1 4.038c0 .31.035.618.105.919A11.705 11.705 0 0 1 3.4 4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 6.1 13.635a4.192 4.192 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 2 18.184 11.732 11.732 0 0 0 8.291 20 11.502 11.502 0 0 0 19.964 8.5c0-.177 0-.349-.012-.523A8.143 8.143 0 0 0 22 5.892Z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 border-t border-gray-800 pt-8 text-center text-gray-500">
+                        <p>&copy; 2024 Una Nueva perspectiva. Todos los derechos reservados.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+
+
+
+
+
+</body>
+
+</html>
